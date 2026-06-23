@@ -1,0 +1,27 @@
+.layout{
+  display:flex;
+}
+
+.sidebar{
+  width:260px;
+  min-height:100vh;
+  background:white;
+  border-right:1px solid #e2e8f0;
+  padding:20px;
+}
+
+.sidebar nav{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:30px;
+}
+
+.sidebar a{
+  text-decoration:none;
+  color:#334155;
+}
+
+.content{
+  flex:1;
+}
