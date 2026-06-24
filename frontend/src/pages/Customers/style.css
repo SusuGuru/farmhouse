@@ -1,0 +1,141 @@
+.customers-page{
+    padding:30px;
+    background:#f5f7fa;
+    min-height:100vh;
+}
+
+.page-header h2{
+    font-size:30px;
+    margin-bottom:6px;
+}
+
+.page-header p{
+    color:#64748b;
+    margin-bottom:25px;
+}
+
+.search-card{
+    background:white;
+    border-radius:14px;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+.search-icon{
+    color:#94a3b8;
+    font-size:18px;
+}
+
+.search-card input{
+    flex:1;
+    border:none;
+    outline:none;
+    font-size:15px;
+}
+
+.table-card{
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#f8fafc;
+}
+
+th{
+    text-align:left;
+    padding:18px;
+    font-weight:600;
+}
+
+td{
+    padding:18px;
+    border-top:1px solid #edf2f7;
+}
+
+.customer-cell{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#d9f7e8;
+    color:#16a34a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+.customer-cell p{
+    color:#64748b;
+    font-size:13px;
+    margin-top:4px;
+}
+
+.contact-info{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.contact-info span{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#475569;
+    font-size:14px;
+}
+
+.view-btn{
+    background:none;
+    border:none;
+    color:#2563eb;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.table-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px;
+    border-top:1px solid #edf2f7;
+}
+
+.pagination{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.pagination button{
+    width:34px;
+    height:34px;
+    border:1px solid #d9dde5;
+    background:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.pagination button:hover{
+    background:#f1f5f9;
+}

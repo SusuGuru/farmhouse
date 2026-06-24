@@ -1,8 +1,10 @@
-```jsx
-import { Search, Mail, Phone, Eye, ChevronLeft, ChevronRight } from "lucide-react";
-import "./customers.css";
+import { useState } from "react";
+import { FiSearch, FiMail, FiPhone, FiEye } from "react-icons/fi";
+import "./style.css";
 
 export default function Customers() {
+  const [search, setSearch] = useState("");
+
   const customers = [
     {
       id: "C001",
@@ -78,26 +80,34 @@ export default function Customers() {
     },
   ];
 
+  const filtered = customers.filter(
+    (customer) =>
+      customer.name.toLowerCase().includes(search.toLowerCase()) ||
+      customer.email.toLowerCase().includes(search.toLowerCase()) ||
+      customer.phone.includes(search)
+  );
+
   return (
     <div className="customers-page">
-      <h1>Customer Management</h1>
-
-      <p className="subtitle">
-        View and manage customer information and order history
-      </p>
+      <div className="page-header">
+        <h2>Customer Management</h2>
+        <p>View and manage customer information and order history</p>
+      </div>
 
       <div className="search-card">
-        <div className="search-box">
-          <Search size={18} />
-          <input
-            type="text"
-            placeholder="Search by name, email, or phone..."
-          />
-        </div>
+        <FiSearch className="search-icon" />
+
+        <input
+          type="text"
+          placeholder="Search by name, email, or phone..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
 
       <div className="table-card">
         <table>
+
           <thead>
             <tr>
               <th>Customer Name</th>
@@ -110,33 +120,44 @@ export default function Customers() {
           </thead>
 
           <tbody>
-            {customers.map((customer) => (
+
+            {filtered.map((customer) => (
+
               <tr key={customer.id}>
+
                 <td>
-                  <div className="customer-info">
+
+                  <div className="customer-cell">
+
                     <div className="avatar">
                       {customer.name.charAt(0)}
                     </div>
 
                     <div>
-                      <div className="name">{customer.name}</div>
-                      <div className="id">{customer.id}</div>
+                      <strong>{customer.name}</strong>
+                      <p>{customer.id}</p>
                     </div>
+
                   </div>
+
                 </td>
 
                 <td>
-                  <div className="contact">
-                    <div>
-                      <Mail size={14} />
-                      {customer.email}
-                    </div>
 
-                    <div>
-                      <Phone size={14} />
+                  <div className="contact-info">
+
+                    <span>
+                      <FiMail />
+                      {customer.email}
+                    </span>
+
+                    <span>
+                      <FiPhone />
                       {customer.phone}
-                    </div>
+                    </span>
+
                   </div>
+
                 </td>
 
                 <td>{customer.orders}</td>
@@ -147,32 +168,33 @@ export default function Customers() {
 
                 <td>
                   <button className="view-btn">
-                    <Eye size={14} />
+                    <FiEye />
                     View Details
                   </button>
                 </td>
+
               </tr>
+
             ))}
+
           </tbody>
+
         </table>
 
         <div className="table-footer">
+
           <span>Showing 1 to 8 of 10 customers</span>
 
           <div className="pagination">
-            <button>
-              <ChevronLeft size={16} />
-            </button>
-
+            <button>&lt;</button>
             <span>Page 1 of 2</span>
-
-            <button>
-              <ChevronRight size={16} />
-            </button>
+            <button>&gt;</button>
           </div>
+
         </div>
+
       </div>
+
     </div>
   );
 }
-```

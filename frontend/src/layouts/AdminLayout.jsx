@@ -1,26 +1,154 @@
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
+import {
+  FiGrid,
+  FiShoppingCart,
+  FiUsers,
+  FiSettings,
+  FiLogOut,
+  FiChevronDown,
+  FiCreditCard,
+} from "react-icons/fi";
+import { GiFarmTractor } from "react-icons/gi";
 import "./admin.css";
 
 export default function AdminLayout() {
-  return (
-    <div className="layout">
-      <aside className="sidebar">
-        <h2>Grocery Admin</h2>
+  const navigate = useNavigate();
+  const location = useLocation();
 
-        <nav>
-          <Link to="/">Dashboard</Link>
-          <Link to="/orders/my-orders">My Orders</Link>
-          <Link to="/orders/history">Order History</Link>
-          <Link to="/farms-products">Farms & Products</Link>
-          <Link to="/customers">Customers</Link>
-          <Link to="/payment">Payments</Link>
-          <Link to="/settings">Settings</Link>
-        </nav>
+  const handleLogout = () => {
+    navigate("/login");
+  };
+
+  const ordersActive = location.pathname.startsWith("/orders");
+
+  return (
+    <div className="admin-layout">
+
+      {/* Sidebar */}
+      <aside className="sidebar">
+
+        {/* Logo */}
+        <div className="sidebar-logo">
+          <div className="logo-icon">🛒</div>
+          <h2>Grocery Admin</h2>
+        </div>
+
+        <div className="sidebar-content">
+
+          <nav className="sidebar-menu">
+
+            {/* Dashboard */}
+            <NavLink
+              to="/dashboard"
+              className={({ isActive }) =>
+                isActive ? "menu-item active" : "menu-item"
+              }
+            >
+              <FiGrid />
+              <span>Dashboard</span>
+            </NavLink>
+
+            {/* Orders */}
+            <div className="menu-group">
+
+              <div className={ordersActive ? "menu-item active expanded" : "menu-item expanded"}>
+
+                <div className="menu-left">
+                  <FiShoppingCart />
+                  <span>Orders</span>
+                </div>
+
+                <FiChevronDown />
+
+              </div>
+
+              <div className="submenu">
+
+                <NavLink
+                  to="/orders/my-orders"
+                  className={({ isActive }) =>
+                    isActive ? "submenu-item active" : "submenu-item"
+                  }
+                >
+                  <span className="dot"></span>
+                  My Orders
+                </NavLink>
+
+                <NavLink
+                  to="/orders/history"
+                  className={({ isActive }) =>
+                    isActive ? "submenu-item active" : "submenu-item"
+                  }
+                >
+                  <span className="dot"></span>
+                  Order History
+                </NavLink>
+
+              </div>
+
+            </div>
+
+            {/* Farms */}
+            <NavLink
+              to="/farms-products"
+              className={({ isActive }) =>
+                isActive ? "menu-item active" : "menu-item"
+              }
+            >
+              <GiFarmTractor />
+              <span>Farms & Products</span>
+            </NavLink>
+
+            {/* Customers */}
+            <NavLink
+              to="/customers"
+              className={({ isActive }) =>
+                isActive ? "menu-item active" : "menu-item"
+              }
+            >
+              <FiUsers />
+              <span>Customers</span>
+            </NavLink>
+
+            {/* Payments */}
+            <NavLink
+              to="/payment"
+              className={({ isActive }) =>
+                isActive ? "menu-item active" : "menu-item"
+              }
+            >
+              <FiCreditCard />
+              <span>Payments</span>
+            </NavLink>
+
+            {/* Settings */}
+            <NavLink
+              to="/settings"
+              className={({ isActive }) =>
+                isActive ? "menu-item active" : "menu-item"
+              }
+            >
+              <FiSettings />
+              <span>Settings</span>
+            </NavLink>
+
+          </nav>
+
+          {/* Logout */}
+          <button className="logout-btn" onClick={handleLogout}>
+            <FiLogOut />
+            Logout
+          </button>
+
+        </div>
+
       </aside>
 
-      <main className="content">
+      {/* Main Content */}
+      <main className="main-content">
         <Outlet />
       </main>
+
     </div>
   );
 }

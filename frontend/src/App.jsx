@@ -1,27 +1,89 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
 import AdminLayout from "./layouts/AdminLayout";
 
+import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import Customers from "./pages/Customers";
-import FarmsProducts from "./pages/FarmsProducts";
-import Payment from "./pages/Payment";
-import Settings from "./pages/Settings";
+
 import MyOrders from "./pages/Orders/MyOrders";
 import OrderHistory from "./pages/Orders/OrderHistory";
+
+import FarmsProducts from "./pages/FarmsProducts";
+
+import Customers from "./pages/Customers";
+
+import Payment from "./pages/Payment";
+import Settings from "./pages/Settings";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+
+        {/* Default Route */}
+        <Route
+          path="/"
+          element={<Navigate to="/login" replace />}
+        />
+
+        {/* Login */}
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        {/* Admin Layout */}
         <Route element={<AdminLayout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/orders/my-orders" element={<MyOrders />} />
-          <Route path="/orders/history" element={<OrderHistory />} />
-          <Route path="/farms-products" element={<FarmsProducts />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/payment" element={<Payment />} />
-          <Route path="/settings" element={<Settings />} />
+
+          {/* Dashboard */}
+          <Route
+            path="/dashboard"
+            element={<Dashboard />}
+          />
+
+          {/* Orders */}
+          <Route
+            path="/orders/my-orders"
+            element={<MyOrders />}
+          />
+
+          <Route
+            path="/orders/history"
+            element={<OrderHistory />}
+          />
+
+          {/* Farms & Products */}
+          <Route
+            path="/farms-products"
+            element={<FarmsProducts />}
+          />
+
+          {/* Customers */}
+          <Route
+            path="/customers"
+            element={<Customers />}
+          />
+
+          {/* Payments */}
+          <Route
+            path="/payment"
+            element={<Payment />}
+          />
+
+          {/* Settings */}
+          <Route
+            path="/settings"
+            element={<Settings />}
+          />
+
         </Route>
+
+        {/* Unknown Routes */}
+        <Route
+          path="*"
+          element={<Navigate to="/login" replace />}
+        />
+
       </Routes>
     </BrowserRouter>
   );

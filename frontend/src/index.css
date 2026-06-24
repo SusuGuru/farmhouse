@@ -1,50 +1,100 @@
-import { ShoppingCart, Mail, Lock } from "lucide-react";
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f8f5;
+  padding: 24px;
+}
 
-export default function Login() {
-  return (
-    <div className="login-container">
-      <div className="login-card">
-        <div className="icon-circle">
-          <ShoppingCart size={30} color="#00a63e" />
-        </div>
+.login-card {
+  width: 360px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 32px;
+  text-align: center;
+}
 
-        <h2>Farmhouse Admin</h2>
-        <p className="subtitle">Sign in to manage your store</p>
+.icon-circle {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,166,62,0.08);
+}
 
-        <div className="form-group">
-          <label>Email / Username</label>
-          <div className="input-box">
-            <Mail size={18} />
-            <input
-              type="text"
-              placeholder="admin@farmhouse.com"
-            />
-          </div>
-        </div>
+.login-card h2 {
+  margin: 8px 0 4px;
+  font-size: 20px;
+  color: #1f2937;
+}
 
-        <div className="form-group">
-          <label>Password</label>
-          <div className="input-box">
-            <Lock size={18} />
-            <input
-              type="password"
-              placeholder="••••••••"
-            />
-          </div>
-        </div>
+.subtitle {
+  margin: 0 0 20px;
+  color: #6b7280;
+  font-size: 13px;
+}
 
-        <div className="forgot-password">
-          Forgot Password?
-        </div>
+.form-group {
+  text-align: left;
+  margin-bottom: 14px;
+}
 
-        <button className="login-btn">
-          Sign In
-        </button>
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 6px;
+}
 
-        <p className="footer-text">
-          Admin access only
-        </p>
-      </div>
-    </div>
-  );
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f9fafb;
+  border: 1px solid #e6e7e9;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.input-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  flex: 1;
+  font-size: 14px;
+  color: #111827;
+}
+
+.forgot-password {
+  text-align: right;
+  color: #047857;
+  font-size: 13px;
+  margin: 8px 0 16px;
+  cursor: pointer;
+}
+
+.login-btn {
+  width: 100%;
+  background: #00a63e;
+  color: #fff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.footer-text {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+@media (max-width: 420px) {
+  .login-card { width: 100%; padding: 24px; }
 }

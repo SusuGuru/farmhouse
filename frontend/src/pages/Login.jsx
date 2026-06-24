@@ -1,6 +1,14 @@
 import { ShoppingCart, Mail, Lock } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    // later you can add validation here
+    navigate("/dashboard");
+  };
+
   return (
     <div className="login-container">
       <div className="login-card">
@@ -15,10 +23,7 @@ export default function Login() {
           <label>Email / Username</label>
           <div className="input-box">
             <Mail size={18} />
-            <input
-              type="text"
-              placeholder="admin@farmhouse.com"
-            />
+            <input type="text" placeholder="admin@farmhouse.com" />
           </div>
         </div>
 
@@ -26,10 +31,7 @@ export default function Login() {
           <label>Password</label>
           <div className="input-box">
             <Lock size={18} />
-            <input
-              type="password"
-              placeholder="••••••••"
-            />
+            <input type="password" placeholder="••••••••" />
           </div>
         </div>
 
@@ -37,7 +39,7 @@ export default function Login() {
           Forgot Password?
         </div>
 
-        <button className="login-btn">
+        <button className="login-btn" onClick={handleLogin}>
           Sign In
         </button>
 
