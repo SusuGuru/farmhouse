@@ -99,59 +99,74 @@ function Dashboard() {
       <div className="stats">
 
         <div className="card">
-          <div className="icon blue">
-            <FaShoppingCart />
-          </div>
-          <div>
-            <span>Total Orders</span>
-            <h3>1,245</h3>
-          </div>
-          <small>+12.5%</small>
-        </div>
+  <div className="card-header">
+    <div className="icon blue">
+      <FaShoppingCart />
+    </div>
+    <small>+12.5%</small>
+  </div>
+
+  <div className="card-body">
+    <span>Total Orders</span>
+    <h3>1,245</h3>
+  </div>
+</div>
 
         <div className="card">
-          <div className="icon yellow">
-            <FaTruck />
-          </div>
-          <div>
-            <span>Processing</span>
-            <h3>48</h3>
-          </div>
-          <small>+3.2%</small>
-        </div>
+  <div className="card-header">
+    <div className="icon yellow">
+      <FaTruck />
+    </div>
+    <small>+3.2%</small>
+  </div>
+
+  <div className="card-body">
+    <span>Processing</span>
+    <h3>48</h3>
+  </div>
+</div>
 
         <div className="card">
-          <div className="icon lightblue">
-            <FaCheckCircle />
-          </div>
-          <div>
-            <span>Confirmed</span>
-            <h3>125</h3>
-          </div>
-          <small>+5.8%</small>
-        </div>
+  <div className="card-header">
+    <div className="icon lightblue">
+      <FaCheckCircle />
+    </div>
+    <small>+5.8%</small>
+  </div>
+
+  <div className="card-body">
+    <span>Confirmed</span>
+    <h3>125</h3>
+  </div>
+</div>
 
         <div className="card">
-          <div className="icon purple">
-            <FaTruck />
-          </div>
-          <div>
-            <span>Out for Delivery</span>
-            <h3>32</h3>
-          </div>
-          <small>+2.1%</small>
-        </div>
+  <div className="card-header">
+    <div className="icon purple">
+      <FaTruck />
+    </div>
+    <small>+2.1%</small>
+  </div>
 
-        <div className="card">
-          <div className="icon red">
-            <FaTimesCircle />
-          </div>
-          <div>
-            <span>Cancelled</span>
-            <h3>18</h3>
-          </div>
-          <small className="negative">-1.5%</small>
-        </div>
+  <div className="card-body">
+    <span>Out for Delivery</span>
+    <h3>32</h3>
+  </div>
+</div>
+
+       <div className="card">
+  <div className="card-header">
+    <div className="icon red">
+      <FaTimesCircle />
+    </div>
+    <small className="negative">-1.5%</small>
+  </div>
+
+  <div className="card-body">
+    <span>Cancelled</span>
+    <h3>18</h3>
+  </div>
+</div>
 
       </div>
 
