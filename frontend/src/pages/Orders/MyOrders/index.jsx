@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import "./style.css";
-
+      import { FiSearch } from "react-icons/fi";
+      
 export default function MyOrders() {
   const [statusFilter, setStatusFilter] = useState("All");
 
@@ -71,7 +72,7 @@ export default function MyOrders() {
   return (
     <div className="orders-page">
 
-      <div className="page-header">
+      <div className="orders-header">
         <h2>Orders Management</h2>
         <p>Manage and track all customer orders</p>
       </div>
@@ -79,10 +80,13 @@ export default function MyOrders() {
       {/* Search */}
 
       <div className="card search-card">
-        <input
-          type="text"
-          placeholder="Search by customer name or order ID..."
-        />
+        <div className="search-box">
+          <FiSearch className="search-icon" />
+          <input
+            type="text"
+            placeholder="Search by customer name or order ID..."
+          />
+        </div>
       </div>
 
       {/* Filters */}

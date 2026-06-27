@@ -111,3 +111,19 @@
   border-radius: 8px;
   cursor: pointer;
 }
+.orders-header {
+    display: block;
+    margin-bottom: 24px;
+}
+
+.orders-header h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.orders-header p {
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 15px;
+}

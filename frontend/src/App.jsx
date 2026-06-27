@@ -14,7 +14,8 @@ import Customers from "./pages/Customers";
 
 import Payment from "./pages/Payment";
 import Settings from "./pages/Settings";
-
+import AddProduct from "./pages/add-product";
+import AddFarm from "./pages/add-farm";
 function App() {
   return (
     <BrowserRouter>
@@ -83,7 +84,8 @@ function App() {
           path="*"
           element={<Navigate to="/login" replace />}
         />
-
+<Route path="/add-product" element={<AddProduct />} />
+<Route path="/add-farm" element={<AddFarm />} />
       </Routes>
     </BrowserRouter>
   );

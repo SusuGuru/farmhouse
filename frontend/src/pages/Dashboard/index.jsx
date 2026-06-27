@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import "./style.css";
 import {
   FaShoppingCart,
@@ -6,7 +7,7 @@ import {
   FaTimesCircle,
   FaPlus
 } from "react-icons/fa";
-
+import { FiShoppingCart, FiClock } from "react-icons/fi";
 import {
   LineChart,
   Line,
@@ -88,6 +89,8 @@ const colors = [
 ];
 
 function Dashboard() {
+  const navigate = useNavigate();
+
   return (
     <div className="dashboard">
 
@@ -171,26 +174,38 @@ function Dashboard() {
       </div>
 
       <div className="quick-actions">
-        <h3>Quick Actions</h3>
+  <h3>Quick Actions</h3>
 
-        <div className="buttons">
-          <button className="green">
-            <FaPlus /> Add Product
-          </button>
+  <div className="buttons">
+   <button
+    className="green"
+    onClick={() => navigate("/add-product")}
+>
+    <FaPlus /> Add Product
+</button>
 
-          <button className="blue-btn">
-            <FaPlus /> Add Farm
-          </button>
+<button
+    className="blue-btn"
+    onClick={() => navigate("/add-farm")}
+>
+    <FaPlus /> Add Farm
+</button>
 
-          <button className="purple-btn">
-            Process Orders
-          </button>
+    <button
+  className="purple-btn"
+  onClick={() => navigate("/orders/my-orders")}
+>
+  <FiShoppingCart /> Process Orders
+</button>
 
-          <button className="orange-btn">
-            Order History
-          </button>
-        </div>
-      </div>
+    <button
+  className="orange-btn"
+  onClick={() => navigate("/orders/history")}
+>
+  <FiClock /> Order History
+</button>
+  </div>
+</div>
 
       <div className="charts-grid">
 
@@ -232,68 +247,89 @@ function Dashboard() {
           <h3>Product Performance</h3>
 
           <ResponsiveContainer width="100%" height={300}>
-            <PieChart>
-              <Pie
-                data={productData}
-                label
-                dataKey="value"
-              >
-                {productData.map((_, index) => (
-                  <Cell key={index} fill={colors[index]} />
-                ))}
-              </Pie>
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
+  <PieChart>
+    <Pie
+      data={productData}
+      dataKey="value"
+      nameKey="name"
+      cx="50%"
+      cy="50%"
+      outerRadius={80}
+      label={({ name, percent }) =>
+        `${name}: ${(percent * 100).toFixed(0)}%`
+      }
+    >
+      {productData.map((_, index) => (
+        <Cell
+          key={index}
+          fill={colors[index % colors.length]}
+        />
+      ))}
+    </Pie>
+
+    <Tooltip />
+  </PieChart>
+</ResponsiveContainer>
+</div>
 
         <div className="chart-card">
           <h3>Farm Performance</h3>
 
           <ResponsiveContainer width="100%" height={300}>
-            <PieChart>
-              <Pie
-                data={farmData}
-                label
-                dataKey="value"
-              >
-                {farmData.map((_, index) => (
-                  <Cell key={index} fill={colors[index]} />
-                ))}
-              </Pie>
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
+  <PieChart>
+    <Pie
+      data={farmData}
+      dataKey="value"
+      nameKey="name"
+      cx="50%"
+      cy="50%"
+      outerRadius={80}
+      label={({ name, percent }) =>
+        `${name}: ${(percent * 100).toFixed(0)}%`
+      }
+    >
+      {farmData.map((_, index) => (
+        <Cell
+          key={index}
+          fill={colors[index % colors.length]}
+        />
+      ))}
+    </Pie>
+
+    <Tooltip />
+  </PieChart>
+</ResponsiveContainer>
+</div>
 
         <div className="chart-card">
           <h3>Monthly Revenue</h3>
 
           <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={monthlyRevenue}>
-              <CartesianGrid strokeDasharray="3 3"/>
-              <XAxis dataKey="month"/>
-              <YAxis/>
-              <Tooltip/>
-              <Legend/>
-              <Line
-                type="monotone"
-                dataKey="sales"
-                stroke="#10b981"
-              />
-            </LineChart>
-          </ResponsiveContainer>
+  <LineChart data={monthlyRevenue}>
+    <CartesianGrid strokeDasharray="3 3" />
+    <XAxis dataKey="month" />
+    <YAxis />
+    <Tooltip />
+    <Legend />
+    <Line
+      type="monotone"
+      dataKey="sales"
+      stroke="#10b981"
+    />
+  </LineChart>
+</ResponsiveContainer>
         </div>
-
         <div className="chart-card">
           <h3>Monthly Orders</h3>
 
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={monthlyOrders}>
-              <CartesianGrid strokeDasharray="3 3"/>
-              <XAxis dataKey="month"/>
-              <YAxis/>
-              <Tooltip/>
-              <Legend/>
-              <Bar dataKey="orders" fill="#0d6efd"/>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="month" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Bar dataKey="orders" fill="#0d6efd" />
             </BarChart>
           </ResponsiveContainer>
         </div>

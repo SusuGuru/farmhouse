@@ -216,3 +216,59 @@
     font-size:15px;
     color:#6b7280;
 }
+.orders-header {
+    display: block;
+    margin-bottom: 24px;
+}
+
+.orders-header h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.orders-header p {
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 15px;
+}
+.search-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 14px 18px;   /* smaller than before */
+    margin-bottom: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    height: 32px;         /* was 44px */
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+
+    padding: 0 10px;
+}
+
+.search-box input {
+    flex: 1;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 13px;
+}
+
+.search-box input::placeholder {
+    color: #9ca3af;
+}
+
+.search-icon {
+    color: #9ca3af;
+    font-size: 15px;
+}

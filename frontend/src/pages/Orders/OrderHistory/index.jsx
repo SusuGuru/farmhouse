@@ -1,3 +1,4 @@
+      import { FiSearch } from "react-icons/fi";
 import { useState } from "react";
 import "./style.css";
 
@@ -87,19 +88,23 @@ export default function OrderHistory() {
 
   return (
     <div className="orders-page">
-      <div className="page-header">
+      <div className="orders-header">
         <h2>Order History</h2>
         <p>View all completed and cancelled orders</p>
       </div>
 
-      <div className="card search-card">
-        <input
-          type="text"
-          placeholder="Search by customer name or order ID..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+<div className="card search-card">
+  <div className="search-box">
+    <FiSearch className="search-icon" />
+
+    <input
+      type="text"
+      placeholder="Search by customer name or order ID..."
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+    />
+  </div>
+</div>
 
       <div className="card table-card">
         <table>

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 import {
   FiGrid,
@@ -8,6 +9,7 @@ import {
   FiChevronDown,
   FiCreditCard,
 } from "react-icons/fi";
+import { PiPlantLight } from "react-icons/pi";
 import { GiFarmTractor } from "react-icons/gi";
 import "./admin.css";
 
@@ -15,6 +17,9 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const [ordersOpen, setOrdersOpen] = useState(
+  location.pathname.startsWith("/orders")
+);
   const handleLogout = () => {
     navigate("/login");
   };
@@ -29,7 +34,9 @@ export default function AdminLayout() {
 
         {/* Logo */}
         <div className="sidebar-logo">
-          <div className="logo-icon">🛒</div>
+          <div className="logo-icon">
+  <FiShoppingCart />
+</div>
           <h2>Grocery Admin</h2>
         </div>
 
@@ -50,54 +57,55 @@ export default function AdminLayout() {
 
             {/* Orders */}
             <div className="menu-group">
-
-              <div className={ordersActive ? "menu-item active expanded" : "menu-item expanded"}>
-
+              <div
+                className={ordersActive ? "menu-item active" : "menu-item"}
+                onClick={() => setOrdersOpen(!ordersOpen)}
+              >
                 <div className="menu-left">
                   <FiShoppingCart />
                   <span>Orders</span>
                 </div>
 
-                <FiChevronDown />
-
+                <FiChevronDown
+                  className={ordersOpen ? "chevron rotate" : "chevron"}
+                />
               </div>
 
-              <div className="submenu">
+              {ordersOpen && (
+                <div className="submenu">
+                  <NavLink
+                    to="/orders/my-orders"
+                    className={({ isActive }) =>
+                      isActive ? "submenu-item active" : "submenu-item"
+                    }
+                  >
+                    <span className="dot"></span>
+                    My Orders
+                  </NavLink>
 
-                <NavLink
-                  to="/orders/my-orders"
-                  className={({ isActive }) =>
-                    isActive ? "submenu-item active" : "submenu-item"
-                  }
-                >
-                  <span className="dot"></span>
-                  My Orders
-                </NavLink>
-
-                <NavLink
-                  to="/orders/history"
-                  className={({ isActive }) =>
-                    isActive ? "submenu-item active" : "submenu-item"
-                  }
-                >
-                  <span className="dot"></span>
-                  Order History
-                </NavLink>
-
-              </div>
-
+                  <NavLink
+                    to="/orders/history"
+                    className={({ isActive }) =>
+                      isActive ? "submenu-item active" : "submenu-item"
+                    }
+                  >
+                    <span className="dot"></span>
+                    Order History
+                  </NavLink>
+                </div>
+              )}
             </div>
 
             {/* Farms */}
             <NavLink
-              to="/farms-products"
-              className={({ isActive }) =>
-                isActive ? "menu-item active" : "menu-item"
-              }
-            >
-              <GiFarmTractor />
-              <span>Farms & Products</span>
-            </NavLink>
+  to="/farms-products"
+  className={({ isActive }) =>
+    isActive ? "menu-item active" : "menu-item"
+  }
+>
+  <PiPlantLight />
+  <span>Farms & Products</span>
+</NavLink>
 
             {/* Customers */}
             <NavLink
